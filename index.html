@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOIZ STUDIOS | Digital Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: #0f0f0f;
+            --text-main: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* --- LUXURY TEXTURE --- */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 50;
+        }
+
+        /* --- CUSTOM CURSOR SPOTLIGHT --- */
+        .cursor-dot {
+            width: 6px; height: 6px; background: white; border-radius: 50%;
+            position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100;
+            transform: translate(-50%, -50%); transition: transform 0.1s;
+        }
+        .cursor-glow {
+            width: 450px; height: 450px; background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 40;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- NAVIGATION: DYNAMIC ISLAND --- */
+        .glass-nav {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+        /* --- REVEAL EFFECTS --- */
+        .fade-up {
+            opacity: 0; transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .work-card {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .work-card:hover { transform: scale(1.02); background: rgba(255,255,255,0.02); }
+
+        .img-placeholder {
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+            transition: filter 0.5s ease;
+        }
+        .work-card:hover .img-placeholder { filter: brightness(1.2); }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <nav class="fixed top-8 left-0 w-full z-[100] flex justify-center pointer-events-none">
+        <div class="glass-nav flex items-center gap-6 pointer-events-auto">
+            <a href="#" class="text-sm font-bold tracking-tighter ml-2">MOIZ.STUDIO</a>
+            <div class="h-4 w-[1px] bg-white/20"></div>
+            <div class="flex gap-5 text-[9px] uppercase tracking-[0.2em] font-semibold text-gray-400">
+                <a href="#work" class="hover:text-white transition">Portfolio</a>
+                <a href="https://www.fiverr.com/s/P2B5jDx" target="_blank" class="hover:text-white transition">Fiverr</a>
+            </div>
+            <a href="https://www.fiverr.com/s/P2B5jDx" target="_blank" class="bg-white text-black px-4 py-2 rounded-full text-[9px] font-bold uppercase tracking-widest hover:invert transition">
+                Hire Now
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="min-h-screen flex flex-col justify-center px-6 md:px-20">
+            <div class="fade-up max-w-6xl">
+                <h1 class="text-5xl md:text-[8.5rem] leading-[0.85] font-medium tracking-tighter mb-12">
+                    Visual <span class="font-serif-italic text-gray-400">Intelligence.</span> <br>
+                    Digital Design.
+                </h1>
+                <p class="max-w-xl text-lg text-gray-500 leading-relaxed">
+                    Abdul Moiz — High-end solutions for the modern era. Specializing in technical architecture and aesthetic precision.
+                </p>
+            </div>
+        </section>
+
+        <section id="work" class="px-6 md:px-20 py-32 bg-[#030303]">
+            <div class="flex justify-between items-end mb-20 fade-up">
+                <h2 class="text-xs uppercase tracking-widest text-gray-500 font-bold">Selected Works</h2>
+                <span class="text-[10px] text-gray-600 tracking-widest uppercase">2024 — 2026 Collection</span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24">
+                
+                <a href="https://www.fiverr.com/s/P2B5jDx" target="_blank" class="work-card group block fade-up">
+                    <div class="aspect-video img-placeholder mb-8 relative flex items-center justify-center overflow-hidden">
+                        <span class="text-white/5 font-bold text-8xl group-hover:scale-110 transition-transform duration-700">WD</span>
+                        <div class="absolute bottom-6 left-6 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Launch Site</div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-3xl font-light">Web Designer</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray-600">Development / Next.js / Performance</p>
+                    </div>
+                </a>
+
+                <a href="https://www.fiverr.com/s/P2B5jDx" target="_blank" class="work-card group block md:mt-20 fade-up">
+                    <div class="aspect-video img-placeholder mb-8 relative flex items-center justify-center overflow-hidden">
+                        <span class="text-white/5 font-bold text-8xl group-hover:scale-110 transition-transform duration-700">UX</span>
+                        <div class="absolute bottom-6 left-6 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">View Case</div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-3xl font-light">UI/UX Designer</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray-600">Interface / Prototyping / Research</p>
+                    </div>
+                </a>
+
+                <a href="https://www.fiverr.com/s/P2B5jDx" target="_blank" class="work-card group block fade-up">
+                    <div class="aspect-video img-placeholder mb-8 relative flex items-center justify-center overflow-hidden">
+                        <span class="text-white/5 font-bold text-8xl group-hover:scale-110 transition-transform duration-700">3D</span>
+                        <div class="absolute bottom-6 left-6 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Open Scene</div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-3xl font-light">3D Modeler</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray-600">Blender / Textures / Rendering</p>
+                    </div>
+                </a>
+
+                <a href="https://www.fiverr.com/s/P2B5jDx" target="_blank" class="work-card group block md:mt-20 fade-up">
+                    <div class="aspect-video img-placeholder mb-8 relative flex items-center justify-center overflow-hidden">
+                        <span class="text-white/5 font-bold text-8xl group-hover:scale-110 transition-transform duration-700">GD</span>
+                        <div class="absolute bottom-6 left-6 text-[10px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">View Analytics</div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-3xl font-light">Graphs Designer</h3>
+                        <p class="text-xs uppercase tracking-widest text-gray-600">Data Visualization / PDF / PNG</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <footer class="py-40 px-6 text-center border-t border-white/5">
+            <div class="fade-up">
+                <h2 class="text-xs uppercase tracking-[0.5em] text-gray-600 mb-10">Collaborate with Moiz Studios</h2>
+                <a href="https://www.fiverr.com/s/P2B5jDx" target="_blank" class="text-5xl md:text-8xl font-bold tracking-tighter hover:font-serif-italic transition-all duration-500">
+                    HIRE ME ON FIVERR
+                </a>
+            </div>
+            <div class="mt-40 flex justify-between text-[10px] uppercase tracking-widest text-gray-700">
+                <span>© 2026 MOIZ</span>
+                <span>Fiverr Pro Choice</span>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Custom Spotlight Cursor
+        const dot = document.getElementById('cursor-dot');
+        const glow = document.getElementById('cursor-glow');
+
+        document.addEventListener('mousemove', (e) => {
+            const { clientX: x, clientY: y } = e;
+            dot.style.left = x + 'px';
+            dot.style.top = y + 'px';
+            
+            glow.animate({ left: x + 'px', top: y + 'px' }, { duration: 500, fill: "forwards" });
+        });
+
+        // Scroll Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
